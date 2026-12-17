@@ -1,0 +1,80 @@
+---
+// One page per survey section, at /<slug> (see sectionSlug). Questions live in src/survey/questions.ts.
+// Answers are POSTed as JSON to PUBLIC_SURVEY_ENDPOINT; without it the last page runs in preview mode and shows the payload.
+import type { GetStaticPaths } from 'astro';
+import SurveyShell from '../components/SurveyShell.astro';
+import { survey, sectionSlug, type Section } from '../survey/questions';
+
+export const getStaticPaths = (() =>
+  survey.sections.map((section, index) => ({ params: { section: sectionSlug(section) }, props: { section, index } }))) satisfies GetStaticPaths;
+
+interface Props { section: Section; index: number }
+const { section: s, index } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_SURVEY_ENDPOINT ?? '';
+const showIf = (c?: { id: string; anyOf: string[] }) => (c ? JSON.stringify(c) : undefined);
+// The progress bar counts main sections only: a framework section keeps the position of the section before it.
+const mainCount = survey.sections.filter((x) => !x.showIf).length;
+const mainPos = survey.sections.slice(0, index + 1).filter((x) => !x.showIf).length;
+// Static neighbours; survey.ts skips the framework sections that do not apply.
+const prev = survey.sections[index - 1];
+const next = survey.sections[index + 1];
+---
+<SurveyShell pageTitle={s.title}>
+  <form id="survey" class="sv-form" novalidate data-index={index} data-endpoint={endpoint}>
+    <div class="sv-progress" aria-live="polite">
+      <div class="sv-progress__text"><span class="mm-label">Section {mainPos} of {mainCount}</span><span>{s.title}</span></div>
+      <div class="sv-progress__bar"><div id="sv-bar" style={`width: ${(mainPos / mainCount) * 100}%`}></div></div>
+    </div>
+
+    <section class="sv-step" aria-labelledby="sv-step-title">
+      <h2 class="sv-step__title" id="sv-step-title">{s.title}</h2>
+      {s.description && <p class="sv-step__desc">{s.description}</p>}
+
+      {s.questions.map((q) => {
+        const help = [q.guidance, q.max && !q.guidance?.includes('up to') ? `Choose up to ${q.max}.` : null].filter(Boolean).join(' ');
+        const helpId = help ? `${q.id}-help` : undefined;
+        return q.type === 'single' || q.type === 'multi' ? (
+          <fieldset class="sv-q" data-q={q.id} data-type={q.type} data-max={q.max} data-show-if={showIf(q.showIf)} aria-describedby={helpId}>
+            <legend class="sv-q__title">{q.title}</legend>
+            {help && <p class="sv-q__help" id={helpId}>{help}</p>}
+            <div class="sv-opts">
+              {q.options!.map((o) => (
+                <label class="sv-opt">
+                  <input type={q.type === 'single' ? 'radio' : 'checkbox'} name={q.id} value={o} />
+                  <span>{o}</span>
+                </label>
+              ))}
+            </div>
+            {q.options!.includes('Other') && (
+              <input class="sv-input sv-other" type="text" name={`${q.id}__other`} placeholder="Please specify" aria-label={`${q.title}: other`} hidden />
+            )}
+          </fieldset>
+        ) : (
+          <div class="sv-q" data-q={q.id} data-type={q.type} data-show-if={showIf(q.showIf)}>
+            <label class="sv-q__title" for={q.id}>{q.title}</label>
+            {help && <p class="sv-q__help" id={helpId}>{help}</p>}
+            {q.type === 'short' || q.type === 'email'
+              ? <input class="sv-input" type={q.type === 'email' ? 'email' : 'text'} autocomplete={q.type === 'email' ? 'email' : 'off'} id={q.id} name={q.id} placeholder={q.prompt} aria-describedby={helpId} />
+              : <textarea class="sv-input" id={q.id} name={q.id} rows="4" placeholder={q.prompt} aria-describedby={helpId}></textarea>}
+          </div>
+        );
+      })}
+    </section>
+
+    <p class="sv-error" id="sv-error" role="alert" hidden></p>
+    <div class="sv-nav">
+      <a class="mm-btn mm-btn--secondary" id="sv-back" href={`/${prev ? sectionSlug(prev) : ''}`}>Back</a>
+      {next && <a class="mm-btn mm-btn--primary" id="sv-next" href={`/${sectionSlug(next)}`}>Next</a>}
+      <button type="submit" class="mm-btn mm-btn--primary" id="sv-submit" hidden={Boolean(next)}>Submit</button>
+    </div>
+  </form>
+
+  <div class="sv-done" id="sv-done" hidden>
+    <h2 class="sv-step__title" tabindex="-1">Thank you!</h2>
+    <p>Your answers have been recorded. Results will be published in 2027.</p>
+    <div id="sv-preview" hidden>
+      <p class="sv-q__help">Preview mode: no endpoint is configured, so nothing was sent. This is the payload that would be POSTed:</p>
+      <pre id="sv-payload"></pre>
+    </div>
+  </div>
+</SurveyShell>

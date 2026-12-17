@@ -1,0 +1,28 @@
+@import "./ds/tokens/fonts.css";
+@import "./ds/tokens/colors.css";
+@import "./ds/tokens/typography.css";
+@import "./ds/tokens/spacing.css";
+@import "./ds/tokens/effects.css";
+@import "./ds/tokens/base.css";
+@import "./components.css";
+
+/* Minimal reset (the design was authored against the browser default box model, so no border-box here) */
+a { text-decoration: none; }
+[hidden] { display: none !important; }
+img, svg { max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+/* Responsive visibility, the "desk" breakpoint is 1180px */
+.mm-desk-flex, .mm-desk-block { display: none; }
+.mm-mobile-flex { display: flex; }
+.mm-mobile-only { display: block; }
+@media (min-width: 1180px) {
+  .mm-desk-flex { display: flex; }
+  .mm-desk-block { display: block; }
+  .mm-mobile-flex, .mm-mobile-only, #mobile-menu:not([hidden]) { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--paper-1); color: var(--ink-1); font: 400 17px/1.5 var(--font-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--link); }
+a:hover { color: var(--ink-1); }

@@ -1,0 +1,181 @@
+---
+// Brand reference: the twin-phones icon and every colour token. Colours are read from the token file at build time,
+// so this page always matches what the site uses. Colours that change in dark mode show their light value.
+import Layout from '../components/Layout.astro';
+import Button from '../components/ds/Button.astro';
+import tokens from '../styles/ds/tokens/colors.css?raw';
+
+const hex: Record<string, string> = {};
+for (const [, name, value] of tokens.matchAll(/--([a-z0-9-]+):\s*(?:light-dark\()?(#[0-9A-Fa-f]{6})\b/g)) hex[name] = value.toUpperCase();
+const alias: Record<string, string> = {};
+for (const [, name, target] of tokens.matchAll(/--([a-z0-9-]+):\s*var\(--([a-z0-9-]+)\)/g)) alias[name] = target;
+
+const lin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const lum = (h: string) => [1, 3, 5].map((i) => lin(parseInt(h.slice(i, i + 2), 16) / 255)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
+const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+const INK = hex['ink-1'];
+const WHITE = '#FFFFFF';
+
+type Swatch = { name: string; hex: string; onWhite: string; onInk: string; text: string };
+const swatch = (name: string): Swatch | null => {
+  const h = hex[name];
+  if (!h) return null;
+  const w = ratio(h, WHITE), k = ratio(h, INK);
+  return { name, hex: h, onWhite: w.toFixed(1), onInk: k.toFixed(1), text: w >= k ? WHITE : INK };
+};
+const group = (title: string, note: string, names: string[]) => ({ title, note, swatches: names.map(swatch).filter((s): s is Swatch => !!s) });
+
+const groups = [
+  group('Coral', 'The brand colour and the icon’s front phone. Use coral itself for fills and large marks, always with ink text. Coral-strong and coral-dark are the shades that can carry white text.', ['coral-light', 'coral', 'coral-strong', 'coral-dark']),
+  group('Navy', 'The accent colour and the icon’s back phone. Navy is safe for small text, links and focus rings. Navy-pale is a tint for highlights under ink text.', ['navy-pale', 'navy-light', 'navy', 'navy-dark']),
+  group('Ink', 'Text, from body copy down to hints.', ['ink-1', 'ink-2', 'ink-3', 'ink-4']),
+  group('Paper', 'Page and card surfaces.', ['paper-0', 'paper-1', 'paper-2', 'paper-3']),
+  group('Surface containers', 'Paper tinted toward navy, from lowest to highest.', ['surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high', 'surface-container-highest']),
+  group('Graphite', 'Inverse surfaces.', ['graphite-light', 'graphite', 'graphite-dark']),
+  group('Android Makers', 'Sub-brand green.', ['green-light', 'green', 'green-dark']),
+  group('Flutter Makers', 'Sub-brand blue.', ['blue-light', 'blue', 'blue-dark']),
+];
+
+const semantic = ['brand', 'brand-dark', 'accent', 'accent-dark', 'link', 'focus-ring', 'danger', 'danger-dark', 'warning', 'info', 'success', 'surface-page', 'surface-card', 'surface-inverse', 'text-body', 'text-secondary', 'text-muted']
+  .filter((n) => alias[n])
+  .map((n) => { let t = alias[n]; while (alias[t]) t = alias[t]; return { name: n, target: alias[n], hex: hex[t] }; });
+
+const iconParts = [
+  { role: 'Back phone', name: 'navy', hex: '#1E3A8A' },
+  { role: 'Front phone', name: 'coral', hex: '#FF6B4A' },
+  { role: 'Overlap', name: 'coral-dark', hex: '#B8341C' },
+];
+const files = [
+  { href: '/favicon.svg', label: 'favicon.svg', note: 'Vector, any size' },
+  { href: '/favicon-32x32.png', label: 'favicon-32x32.png', note: '32 × 32, transparent' },
+  { href: '/apple-touch-icon.png', label: 'apple-touch-icon.png', note: '180 × 180, on white' },
+];
+---
+<Layout title="Brand · State of Mobile" description="The State of Mobile icon and colour palette." noindex>
+  <div class="br">
+    <header class="br-head">
+      <p class="mm-eyebrow">Brand</p>
+      <h1 class="br-title">State of Mobile</h1>
+      <p class="br-lede">The icon and every colour the site uses. Colour values are read from <code>src/styles/ds/tokens/colors.css</code>, so this page stays in step with the code.</p>
+    </header>
+
+    <section class="br-section" aria-labelledby="icon">
+      <h2 id="icon" class="br-h2">Icon</h2>
+      <p class="br-note">Two overlapping phones: navy at the back, coral in front. It is drawn on a 32 px grid so it stays sharp as a favicon.</p>
+      <div class="br-icon">
+        <div class="br-icon__stage br-icon__stage--light"><img src="/favicon.svg" width="160" height="160" alt="State of Mobile icon" /></div>
+        <div class="br-icon__stage br-icon__stage--dark"><img src="/favicon.svg" width="160" height="160" alt="State of Mobile icon on a dark background" /></div>
+      </div>
+      <div class="br-sizes" aria-label="Icon at favicon sizes">
+        {[128, 64, 32, 16].map((s) => (
+          <figure class="br-size"><img src="/favicon.svg" width={s} height={s} alt="" /><figcaption>{s} px</figcaption></figure>
+        ))}
+      </div>
+      <div class="br-split">
+        <div>
+          <h3 class="br-h3">Icon colours</h3>
+          <ul class="br-parts">
+            {iconParts.map((p) => (
+              <li><span class="br-dot" style={`background:${p.hex}`}></span><span>{p.role}</span><code>--{p.name}</code><code>{p.hex}</code></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="br-h3">Files</h3>
+          <ul class="br-parts">
+            {files.map((f) => (
+              <li><a href={f.href} download>{f.label}</a><span class="br-muted">{f.note}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="br-section" aria-labelledby="colours">
+      <h2 id="colours" class="br-h2">Colours</h2>
+      <p class="br-note">Each swatch shows its token and hex value, with its contrast against white and against ink. Body text needs at least 4.5:1, large text 3:1.</p>
+      {groups.map((g) => (
+        <div class="br-group">
+          <h3 class="br-h3">{g.title}</h3>
+          <p class="br-note">{g.note}</p>
+          <ul class="br-swatches">
+            {g.swatches.map((s) => (
+              <li class="br-swatch">
+                <div class="br-swatch__chip" style={`background:${s.hex};color:${s.text}`}>Aa</div>
+                <div class="br-swatch__meta">
+                  <code class="br-swatch__name">--{s.name}</code>
+                  <code>{s.hex}</code>
+                  <span class="br-muted">White {s.onWhite}:1 · Ink {s.onInk}:1</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="br-section" aria-labelledby="roles">
+      <h2 id="roles" class="br-h2">Roles</h2>
+      <p class="br-note">Components use these names rather than raw colours, so a palette change happens in one place.</p>
+      <table class="br-table">
+        <thead><tr><th scope="col">Token</th><th scope="col">Points to</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          {semantic.map((r) => (
+            <tr><td><code>--{r.name}</code></td><td><code>--{r.target}</code></td><td><span class="br-dot" style={`background:${r.hex}`}></span><code>{r.hex}</code></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="br-section" aria-labelledby="inuse">
+      <h2 id="inuse" class="br-h2">In use</h2>
+      <div class="br-buttons">
+        <Button variant="primary">Primary</Button>
+        <Button variant="accent">Accent</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="inverse">Inverse</Button>
+        <Button variant="ghost">Ghost</Button>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .br { max-width: 1060px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) var(--container-pad, 24px) clamp(48px, 6vw, 96px); color: var(--ink-1); }
+  .br-head { display: grid; gap: 12px; margin-bottom: 56px; }
+  .br-title { margin: 0; font: var(--weight-semibold) clamp(40px, 6vw, 72px)/1 var(--font-display); letter-spacing: -0.01em; }
+  .br-lede { margin: 0; max-width: 640px; font: var(--type-body-lg); color: var(--ink-2); }
+  .br-section { margin-bottom: 72px; }
+  .br-h2 { margin: 0 0 8px; font: var(--type-h3); }
+  .br-h3 { margin: 0 0 6px; font: var(--type-h4); }
+  .br-note { margin: 0 0 20px; max-width: 680px; color: var(--ink-2); }
+  .br-muted { color: var(--ink-3); font-size: var(--text-sm); }
+  code { font-family: var(--font-mono); font-size: 0.85em; }
+
+  .br-icon { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .br-icon__stage { display: grid; place-items: center; aspect-ratio: 16 / 10; }
+  .br-icon__stage--light { background: #fff; border: 1px solid var(--border-default); }
+  .br-icon__stage--dark { background: var(--graphite); }
+  .br-sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px; margin: 24px 0 32px; padding: 24px; background: var(--paper-0); border: 1px solid var(--border-default); }
+  .br-size { margin: 0; display: grid; justify-items: center; gap: 8px; }
+  .br-size figcaption { font: var(--type-caps); color: var(--ink-3); }
+  .br-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+  .br-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .br-parts li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .br-dot { display: inline-block; width: 16px; height: 16px; flex: none; vertical-align: middle; margin-right: 8px; box-shadow: inset 0 0 0 1px rgba(40,40,40,.15); }
+  .br-parts .br-dot { margin-right: 0; }
+
+  .br-group { margin-bottom: 40px; }
+  .br-swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+  .br-swatch { background: var(--paper-0); border: 1px solid var(--border-default); }
+  .br-swatch__chip { height: 96px; display: flex; align-items: flex-end; padding: 10px 12px; font: var(--weight-semibold) 28px/1 var(--font-display); border-bottom: 1px solid var(--border-subtle); }
+  .br-swatch__meta { display: grid; gap: 4px; padding: 12px; }
+  .br-swatch__name { font-weight: 600; }
+
+  .br-table { width: 100%; border-collapse: collapse; background: var(--paper-0); border: 1px solid var(--border-default); }
+  .br-table th, .br-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); }
+  .br-table th { font: var(--type-caps); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+  @media (max-width: 599.98px) { .br-table th:nth-child(2), .br-table td:nth-child(2) { display: none; } }
+
+  .br-buttons { display: flex; flex-wrap: wrap; gap: 16px; padding: 24px; background: var(--paper-0); border: 1px solid var(--border-default); }
+</style>

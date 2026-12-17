@@ -1,0 +1,83 @@
+---
+// Frame shared by the intro and every section page: "under development" banner, left bar, title and the submit-closed popup.
+// The survey's structure is embedded as JSON (#sv-meta) so each page can count answers and apply conditions across pages.
+import Layout from './Layout.astro';
+import Icon from './ds/Icon.astro';
+import { survey, sectionSlug } from '../survey/questions';
+import '../styles/survey.css';
+
+interface Props { pageTitle?: string; intro?: boolean }
+const { pageTitle, intro = false } = Astro.props;
+
+// While false, a sticky "under development" banner sits at the top and Submit opens a popup instead of sending.
+const submissionsOpen = false;
+const current = Astro.params.section;
+const sections = survey.sections.map((s) => ({ ...s, slug: sectionSlug(s) }));
+// Left bar: conditional sections (the framework ones) are listed as sub-sections of the section before them.
+const menu: { title: string; slug: string; subs: { title: string; slug: string }[] }[] = [];
+for (const s of sections) {
+  if (s.showIf && menu.length) menu[menu.length - 1].subs.push(s);
+  else menu.push({ title: s.title, slug: s.slug, subs: [] });
+}
+const meta = {
+  open: submissionsOpen,
+  sections: sections.map((s) => ({
+    slug: s.slug, title: s.title, showIf: s.showIf,
+    questions: s.questions.map((q) => ({ id: q.id, type: q.type, showIf: q.showIf })),
+  })),
+};
+const ariaCurrent = (slug: string) => (slug === current ? 'page' : undefined);
+---
+<Layout title={pageTitle ? `${pageTitle} · ${survey.title}` : survey.title} description="Internal preview of the State of Mobile Development 2027 survey." noindex>
+  {!submissionsOpen && (
+    <div class="sv-wip" id="sv-wip" role="note">
+      <div class="mm-wrap sv-wip__in">
+        <Icon name="info" size={28} />
+        <div>
+          <p class="sv-wip__title">This survey is still under development</p>
+          <p class="sv-wip__text">Questions may still change and submissions are not accepted yet.<span class="sv-wip__more"> Feel free to look around, then come back later to submit.</span> We warmly welcome feedback <a href="https://github.com/stateofmobile/stateofmobile/issues/new" target="_blank" rel="noopener">on GitHub</a> or by email at <a href="mailto:contact@stateofmobile.dev">contact@stateofmobile.dev</a>.</p>
+        </div>
+      </div>
+    </div>
+  )}
+  <div class="mm-wrap sv">
+    <nav class="sv-menu" id="sv-menu" aria-label="Survey sections">
+      <ol>
+        <li><a class="sv-menu__item" href="/" aria-current={intro ? 'page' : undefined}>Introduction</a></li>
+        {menu.map((item) => (
+          <li>
+            <a class="sv-menu__item" href={`/${item.slug}`} data-slug={item.slug} aria-current={ariaCurrent(item.slug)}><span class="sv-menu__label">{item.title}</span><span class="sv-menu__count" aria-hidden="true"></span><span class="mm-sr-only"></span></a>
+            {item.subs.length > 0 && (
+              <ol class="sv-menu__subs" hidden>
+                {item.subs.map((sub) => (
+                  <li hidden><a class="sv-menu__item sv-menu__item--sub" href={`/${sub.slug}`} data-slug={sub.slug} aria-current={ariaCurrent(sub.slug)}><span class="sv-menu__label">{sub.title}</span><span class="sv-menu__count" aria-hidden="true"></span><span class="mm-sr-only"></span></a></li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="sv-main">
+      <header class="sv-head">
+        <div class="mm-eyebrow">Internal preview</div>
+        <h1 class="mm-h2 sv-title">{survey.title}</h1>
+        {!intro && <p class="sv-note">Every question is optional. No name or email required. Answers are saved in this browser until you submit. <a href="/privacy">Privacy</a></p>}
+      </header>
+
+      <slot />
+
+      <dialog class="sv-dialog" id="sv-closed" aria-labelledby="sv-closed-title">
+        <p class="sv-dialog__title" id="sv-closed-title">Not open yet</p>
+        <p>This survey is still under development and does not accept submissions yet, please come back later to submit your answers :)</p>
+        <p>In the meantime, we warmly welcome feedback <a href="https://github.com/stateofmobile/stateofmobile/issues/new" target="_blank" rel="noopener">on GitHub</a> or by email at <a href="mailto:contact@stateofmobile.dev">contact@stateofmobile.dev</a>.</p>
+        <p class="sv-q__help">Your answers are saved in this browser in the meantime.</p>
+        <form method="dialog"><button class="mm-btn mm-btn--primary" autofocus>OK</button></form>
+      </dialog>
+    </div>
+  </div>
+  <script type="application/json" id="sv-meta" set:html={JSON.stringify(meta)}></script>
+</Layout>
+
+<script src="../scripts/survey.ts"></script>

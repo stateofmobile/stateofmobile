@@ -1,0 +1,134 @@
+---
+// Document shell of the survey: head, site header (logo and survey name), main and footer (organiser and privacy policy link).
+// The header scrolls away, so the sticky banner and progress bar still end up at the top of the screen.
+// Theme: the header's dropdown offers light, system default and dark. The choice is kept in localStorage (nothing stored
+// means system default) and applied as data-theme on <html> before the first paint, so the page never flashes.
+import '../styles/global.css';
+import Icon from './ds/Icon.astro';
+import { survey } from '../survey/questions';
+
+const themes = [['light', 'sun', 'Light'], ['system', 'monitor', 'System default'], ['dark', 'moon', 'Dark']] as const;
+
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preload" href="/fonts/GillSans-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/GillSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#282828" />
+    <script is:inline>
+      (() => {
+        // Choice: 'light', 'dark' or 'system' (nothing stored). On <html>, data-theme is the theme in effect and
+        // data-theme-choice the visitor's choice, which picks the icon shown on the menu button.
+        const KEY = 'state-of-mobile:theme';
+        const LABELS = { light: 'Light', system: 'System default', dark: 'Dark' };
+        const root = document.documentElement;
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const choice = () => { try { return localStorage.getItem(KEY) || 'system'; } catch { return 'system'; } };
+        const apply = () => {
+          const c = choice();
+          root.dataset.themeChoice = c;
+          root.dataset.theme = c === 'system' ? (system.matches ? 'dark' : 'light') : c;
+          document.getElementById('mm-theme-btn')?.setAttribute('aria-label', `Theme: ${LABELS[c]}`);
+          document.querySelectorAll('[data-theme-option]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeOption === c)));
+        };
+        apply();
+        // The menu is parsed after this script: label it once it exists.
+        addEventListener('DOMContentLoaded', apply);
+        system.addEventListener('change', apply);
+        addEventListener('storage', (e) => { if (e.key === KEY) apply(); });
+
+        // Dropdown: the button toggles the menu; Escape, a click outside or focus leaving it closes it.
+        const btn = () => document.getElementById('mm-theme-btn');
+        const menu = () => document.getElementById('mm-theme-menu');
+        const options = () => [...menu().querySelectorAll('[data-theme-option]')];
+        const open = (focusCurrent) => {
+          menu().hidden = false;
+          btn().setAttribute('aria-expanded', 'true');
+          if (focusCurrent) (options().find((o) => o.getAttribute('aria-pressed') === 'true') ?? options()[0]).focus();
+        };
+        const close = (refocus) => {
+          if (!menu() || menu().hidden) return;
+          menu().hidden = true;
+          btn().setAttribute('aria-expanded', 'false');
+          if (refocus) btn().focus();
+        };
+        addEventListener('click', (e) => {
+          const option = e.target.closest('[data-theme-option]');
+          if (option) {
+            const c = option.dataset.themeOption;
+            try { c === 'system' ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, c); } catch {}
+            apply();
+            close(true);
+          } else if (e.target.closest('#mm-theme-btn')) {
+            // detail is 0 for a keyboard press: move focus into the menu then.
+            menu().hidden ? open(e.detail === 0) : close(false);
+          } else if (!e.target.closest('#mm-theme-menu')) {
+            close(false);
+          }
+        });
+        addEventListener('keydown', (e) => {
+          if (!e.target.closest?.('.mm-theme') || !menu()) return;
+          if (e.key === 'Escape') { close(true); return; }
+          const list = options();
+          const i = list.indexOf(document.activeElement);
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (menu().hidden) { open(true); return; }
+            const step = e.key === 'ArrowDown' ? 1 : -1;
+            list[(i + step + list.length) % list.length].focus();
+          } else if ((e.key === 'Home' || e.key === 'End') && i >= 0) {
+            e.preventDefault();
+            list[e.key === 'Home' ? 0 : list.length - 1].focus();
+          }
+        });
+        addEventListener('focusout', (e) => {
+          if (e.target.closest?.('.mm-theme') && !e.relatedTarget?.closest?.('.mm-theme') && e.relatedTarget) close(false);
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="mm-skip">Skip to content</a>
+    <div style="min-height:100vh;overflow-x:clip;display:flex;flex-direction:column">
+      <header class="mm-header" data-header>
+        <div class="mm-wrap mm-header__in">
+          <a class="mm-header__brand" href="/">
+            <img src="/favicon.svg" width="32" height="32" alt="" />
+            <span>{survey.title}</span>
+          </a>
+          <div class="mm-theme">
+            <button class="mm-theme__btn" id="mm-theme-btn" type="button" aria-label="Theme" aria-expanded="false" aria-controls="mm-theme-menu">
+              {themes.map(([value, icon]) => <span class="mm-theme__current" data-for={value}><Icon name={icon} size={18} /></span>)}
+              <Icon name="chevron-down" size={14} />
+            </button>
+            <ul class="mm-theme__menu" id="mm-theme-menu" role="list" aria-label="Theme" hidden>
+              {themes.map(([value, icon, label]) => (
+                <li><button type="button" data-theme-option={value} aria-pressed="false"><Icon name={icon} size={18} /><span>{label}</span><Icon name="check" size={16} class="mm-theme__check" /></button></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </header>
+      <main id="main" tabindex="-1" style="flex:1">
+        <slot />
+      </main>
+      <footer class="mm-footer">
+        <div class="mm-wrap mm-footer__in">
+          <p>{survey.title} is run by the <a href="https://paug.fr">Paris Android User Group</a>.</p>
+          <nav aria-label="Footer"><a href="/privacy">Privacy policy</a></nav>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

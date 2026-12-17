@@ -1,0 +1,279 @@
+/* Mobile Makers DS components, ported from the React bundle to static CSS. */
+.mm-eyebrow { font: 600 13px/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); }
+.mm-label { font: 600 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.mm-h2 { display: block; font-family: var(--font-display); font-size: clamp(38px, 6.2vw, 86px); line-height: .95; letter-spacing: -0.01em; text-wrap: balance; }
+.mm-section { scroll-margin-top: 88px; }
+.mm-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* Skip link: off screen until focused */
+.mm-skip { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 12px 16px; background: var(--paper-0); color: var(--ink-1); font: 600 15px/1 var(--font-display); text-decoration: none; box-shadow: var(--shadow-fold); }
+.mm-skip:focus { top: 16px; }
+.mm-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Site header: survey name in white (10:1) on a navy bar with a coral rule, content spanning the full width of the window.
+   Brand hues keep their values in dark mode, so the header is the same in both themes.
+   The logo sits on a white tile so its navy phone does not disappear into the bar. */
+.mm-header { background: var(--navy); border-bottom: 4px solid var(--coral); }
+.mm-header__in { display: flex; align-items: center; min-height: 64px; max-width: none; }
+.mm-header__brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font: var(--weight-semibold) 1.375rem/1 var(--font-display); }
+/* Gill Sans sets its capitals high in the line box: nudge the name down so it centres on the icon. */
+.mm-header__brand span { padding-top: 0.15em; }
+.mm-header__brand img { padding: 4px; background: #fff; }
+.mm-header__brand:hover { color: #fff; }
+.mm-header__brand:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+/* Theme dropdown, at the right end of the header. The button shows the icon of the current choice; the menu lists
+   light, system default and dark, with a check on the current one. It needs the theme script, so it stays hidden without it. */
+.mm-header__in { justify-content: space-between; gap: 16px; }
+.mm-theme { position: relative; flex: none; }
+.mm-theme__btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; cursor: pointer;
+  background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 0;
+  transition: background var(--dur-effect) var(--ease-emphasized);
+}
+.mm-theme__btn:hover, .mm-theme__btn[aria-expanded="true"] { background: rgba(255,255,255,.12); }
+.mm-theme__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.mm-theme__current { display: none; }
+[data-theme-choice=light] .mm-theme__current[data-for=light],
+[data-theme-choice=system] .mm-theme__current[data-for=system],
+[data-theme-choice=dark] .mm-theme__current[data-for=dark] { display: inline-flex; }
+.mm-theme__menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 200px; margin: 0; padding: 6px; list-style: none;
+  background: var(--paper-0); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-fold-lg);
+}
+.mm-theme__menu button {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; cursor: pointer; text-align: left;
+  background: none; border: 0; border-radius: 0; color: var(--ink-1); font: var(--type-label);
+}
+.mm-theme__menu button > span { flex: 1; padding-top: 0.15em; }
+.mm-theme__menu button:hover { background: var(--paper-2); }
+.mm-theme__menu button:focus-visible { outline: var(--focus-outline); outline-offset: -3px; }
+.mm-theme__menu button[aria-pressed="false"] .mm-theme__check { visibility: hidden; }
+:root:not([data-theme]) .mm-theme { display: none; }
+
+/* Site footer, full width like the header; the layout pushes it to the bottom of short pages. */
+.mm-footer { border-top: 1px solid var(--border-subtle); background: var(--paper-2); color: var(--ink-3); font: var(--type-body-sm); }
+.mm-footer__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; max-width: none; padding-top: 20px; padding-bottom: 20px; }
+.mm-footer p { margin: 0; }
+.mm-footer a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.mm-footer a:hover { color: var(--ink-1); }
+
+/* Button */
+.mm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: var(--control-md); padding: 0.3em 20px 0; font: var(--weight-semibold) var(--text-md)/1 var(--font-body);
+  box-sizing: border-box; border: 0; border-radius: 0; text-decoration: none; white-space: nowrap; cursor: pointer;
+  background: var(--bg); color: var(--fg); box-shadow: var(--shadow-fold-sm);
+  transition: transform var(--dur-spatial-fast) var(--ease-spring), box-shadow var(--dur-effect) var(--ease-emphasized), background var(--dur-effect) var(--ease-emphasized);
+}
+/* Gill Sans sets its capitals high in the line box. The 0.3em top padding moves the content down 0.15em so the
+   capitals sit in the middle of the button, and icons are lifted 0.2em back so they centre on the capitals. */
+.mm-btn > svg { position: relative; top: -0.2em; }
+.mm-btn:hover { color: var(--fg); background: var(--hover-bg); box-shadow: var(--glow, var(--shadow-fold-lg)); transform: translateY(-2px); }
+.mm-btn:active { box-shadow: var(--shadow-fold-sm); transform: scale(.97); }
+.mm-btn--sm { height: var(--control-sm); padding: 0.3em 14px 0; font-size: var(--text-sm); }
+.mm-btn--lg { height: var(--control-lg); padding: 0.3em 28px 0; font-size: var(--text-lg); }
+.mm-btn--full { width: 100%; }
+/* Navy with white text (10.4:1), lifting to navy-light on hover (6.5:1) */
+.mm-btn--primary { --bg: var(--navy); --fg: #fff; --hover-bg: var(--navy-light); --glow: var(--shadow-fold-navy); }
+/* Coral with ink text (5.2:1), lifting to coral-light on hover (6.4:1). Coral is too light for white text (2.8:1) */
+.mm-btn--accent { --bg: var(--coral); --fg: var(--ink-1); --hover-bg: var(--coral-light); --glow: var(--shadow-fold-brand); }
+.mm-btn--secondary { --bg: var(--paper-0); --fg: var(--ink-1); --hover-bg: var(--paper-2); border: var(--border-w-strong) solid var(--border-default); }
+.mm-btn--inverse { --bg: var(--graphite); --fg: var(--text-inverse); --hover-bg: var(--ink-2); }
+.mm-btn--ghost { --bg: transparent; --fg: var(--ink-1); --hover-bg: var(--paper-2); }
+.mm-btn--ghost, .mm-btn--ghost:hover, .mm-btn--ghost:active { box-shadow: none; transform: none; }
+.mm-btn[disabled], .mm-btn[disabled]:hover {
+  background: var(--paper-3); color: var(--ink-3); border: var(--border-w-strong) solid var(--paper-3);
+  box-shadow: none; transform: none; cursor: not-allowed; opacity: .7;
+}
+
+/* IconButton */
+.mm-iconbtn {
+  display: inline-grid; place-items: center; padding: 0; width: var(--control-md); height: var(--control-md);
+  border-radius: 0; cursor: pointer; background: var(--paper-0); color: var(--ink-1); border: 1px solid var(--border-default); text-decoration: none;
+  transition: transform var(--dur-spatial-fast) var(--ease-spring), box-shadow var(--dur-effect) var(--ease-emphasized), background var(--dur-effect) var(--ease-emphasized);
+}
+.mm-iconbtn:hover { background: var(--paper-1); color: var(--ink-1); box-shadow: var(--shadow-fold); transform: translateY(-1px); }
+.mm-iconbtn:active { box-shadow: var(--shadow-fold-sm); transform: scale(.96); }
+.mm-iconbtn--sm { width: var(--control-sm); height: var(--control-sm); }
+.mm-iconbtn--ghost { background: transparent; border: none; }
+.mm-iconbtn--ghost:hover { background: var(--paper-2); box-shadow: none; transform: none; }
+
+/* Tabs (boxed) */
+.mm-tabs { display: flex; background: var(--surface-container); padding: 4px; }
+.mm-tab {
+  height: 36px; padding: 0 16px; font: var(--weight-semibold) var(--text-sm)/1 var(--font-ui);
+  background: transparent; color: var(--ink-2); border: 0; border-radius: 0; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; flex: 1 1 auto;
+  transition: background var(--dur-effect) var(--ease-emphasized), box-shadow var(--dur-effect), color var(--dur-effect);
+}
+.mm-tab:hover { color: var(--ink-1); }
+@media (pointer: coarse) { .mm-tab { height: 44px; } }
+.mm-tab[aria-selected="true"], .mm-tab[aria-current="page"] { background: var(--paper-0); color: var(--ink-1); box-shadow: var(--shadow-fold-sm); }
+
+/* FoldedCard: sheet cut on the diagonal, a flat paper-3 flap (the back of the page), fold grows on hover */
+@property --mm-fold-now { syntax: '<length>'; inherits: true; initial-value: 56px; }
+.mm-folded {
+  --mm-fold-now: var(--mm-fold); --mm-folded-bg: var(--paper-0);
+  position: relative; isolation: isolate; display: block; color: var(--ink-1);
+  filter: drop-shadow(0 18px 32px rgba(40,40,40,.14)) drop-shadow(0 2px 4px rgba(40,40,40,.06));
+  transition: --mm-fold-now var(--dur-spatial-fast) var(--ease-spring-soft), transform var(--dur-spatial-fast) var(--ease-spring-soft), filter var(--dur-effect) var(--ease-emphasized);
+}
+.mm-folded--inverse { --mm-folded-bg: var(--graphite); color: var(--text-inverse); }
+.mm-folded:hover, .mm-folded:focus-within {
+  --mm-fold-now: var(--mm-fold-hover); transform: translateY(-2px);
+  filter: drop-shadow(0 24px 40px rgba(40,40,40,.18)) drop-shadow(0 2px 4px rgba(40,40,40,.06));
+}
+.mm-folded__sheet {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; height: 100%; box-sizing: border-box;
+  background: var(--mm-folded-bg); color: inherit; box-shadow: inset 0 0 0 1px var(--border-subtle);
+  clip-path: polygon(0 0, calc(100% - var(--mm-fold-now)) 0, 100% var(--mm-fold-now), 100% 100%, 0 100%);
+}
+.mm-folded--inverse .mm-folded__sheet { box-shadow: none; }
+.mm-folded__flap {
+  position: absolute; z-index: 2; top: 0; right: 0; width: var(--mm-fold-now); height: var(--mm-fold-now); pointer-events: none;
+  clip-path: polygon(0 0, 0 100%, 100% 100%); background: var(--paper-3);
+}
+.mm-folded--inverse .mm-folded__flap { background: var(--graphite-light); }
+.mm-folded__media { position: relative; overflow: hidden; flex: none; background: var(--paper-2); }
+.mm-folded__media-inner { position: absolute; inset: 0; transition: transform var(--dur-spatial) var(--ease-spring-soft); }
+.mm-folded:hover .mm-folded__media-inner, .mm-folded:focus-within .mm-folded__media-inner { transform: scale(1.04); }
+.mm-folded__inset {
+  position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 10px 16px; white-space: nowrap;
+  background: var(--mm-folded-bg); color: inherit; font: var(--type-caps); letter-spacing: var(--tracking-caps);
+}
+.mm-folded__step { position: absolute; width: 10px; height: 10px; background: var(--mm-folded-bg); }
+.mm-folded__pin { position: absolute; z-index: 2; padding: 6px 10px; font: var(--type-caps); letter-spacing: var(--tracking-caps); text-transform: uppercase; box-shadow: var(--shadow-fold-sm); }
+.mm-folded__pin--brand { background: var(--coral-dark); color: #fff; }
+.mm-folded__pin--accent { background: var(--navy); color: #fff; }
+.mm-folded__pin--success { background: var(--green); color: var(--ink-1); }
+.mm-folded__pin--paper { background: var(--paper-0); color: var(--ink-1); }
+.mm-folded__pin--ink { background: var(--graphite); color: var(--text-inverse); }
+
+/* Badge + Tag */
+.mm-badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; font: var(--type-caps);
+  letter-spacing: var(--tracking-caps); text-transform: uppercase; white-space: nowrap; background: var(--paper-2); color: var(--ink-1);
+}
+.mm-badge--brand { background: var(--coral-dark); color: #fff; }
+.mm-badge--accent { background: var(--navy); color: #fff; }
+.mm-badge--success { background: var(--green); }
+.mm-badge--info { background: var(--navy-pale); }
+.mm-tag {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; background: var(--surface-container-low);
+  color: var(--ink-1); border: 1px solid var(--border-default); font: var(--type-label); user-select: none; white-space: nowrap;
+}
+
+/* Fold: decorative folded-paper facet */
+.mm-fold { flex: none; filter: drop-shadow(0 12px 24px rgba(40,40,40,.14)); }
+
+/* Hero pitch: centred intro and buttons above the stat cards */
+.mm-hero-pitch { display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; text-align: center; gap: 32px; }
+.mm-hero-aside { display: flex; flex-direction: column; align-items: center; gap: 32px; min-width: 0; }
+.mm-hero-sub { margin: 0; font: 400 clamp(21px,2.3vw,32px)/1.4 var(--font-body); color: var(--paper-3); max-width: 52ch; text-wrap: balance; }
+/* Hero CTAs: equal-width buttons (the widest label sets both), side by side, stacked on narrow screens */
+.mm-hero-ctas { display: inline-grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 16px; }
+@media (max-width: 519px) { .mm-hero-ctas { grid-auto-flow: row; } }
+
+/* Hero "Wrapped" cards: solid colour, origami crease, oversized figure at the top, label and detail below it.
+   The tilt uses the rotate/translate properties so it composes with the mm-rise entrance (which animates transform). */
+.mm-stats { display: flex; flex-direction: column; gap: 24px; }
+.mm-stats__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (min-width: 1024px) { .mm-stats__list { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; } }
+.mm-stat {
+  /* Explicit width: as a size container the card no longer stretches to its grid column on its own */
+  container-type: inline-size; box-sizing: border-box; width: 100%; position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 20px 24px 28px;
+  background: var(--w-bg); color: var(--w-fg);
+  rotate: var(--w-tilt); box-shadow: 0 28px 56px -20px rgba(0,0,0,.6);
+  transition: rotate var(--dur-spatial, .5s) var(--ease-spring), translate var(--dur-spatial, .5s) var(--ease-spring);
+}
+.mm-stat::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(128deg, rgba(255,255,255,.16) 0 58%, rgba(0,0,0,.1) 58% 100%); }
+.mm-stat:hover { rotate: 0deg; translate: 0 -8px; }
+.mm-stat--coral { --w-bg: var(--coral-dark); --w-fg: var(--paper-0); --w-n: var(--paper-0); }
+.mm-stat--navy { --w-bg: var(--navy); --w-fg: var(--paper-0); --w-n: var(--paper-0); }
+.mm-stat--paper { --w-bg: var(--paper-0); --w-fg: var(--ink-1); --w-n: var(--coral-dark); }
+.mm-stat--paper::before { background: linear-gradient(128deg, transparent 0 58%, rgba(40,40,40,.06) 58% 100%); }
+.mm-stat--green { --w-bg: var(--green); --w-fg: var(--ink-1); --w-n: var(--ink-1); }
+.mm-stat__label { font: 600 clamp(26px,2.4vw,34px)/1 var(--font-display); letter-spacing: -0.015em; text-transform: lowercase; }
+.mm-stat__detail { font: 500 16px/1.4 var(--font-body); text-wrap: pretty; }
+.mm-stat__n {
+  margin: 0 0 12px -0.04em; padding-top: .1em; font: 700 var(--n-size)/.78 var(--font-display-condensed); letter-spacing: -0.04em;
+  color: var(--w-n); white-space: nowrap;
+}
+/* Phones: the cards wrap in a 2×2 grid, with tighter padding and type so the narrow columns fit */
+@media (max-width: 639px) {
+  .mm-stats__list { gap: 16px; }
+  .mm-stat { gap: 6px; padding: 14px 14px 18px; }
+  .mm-stat__n { margin-bottom: 8px; }
+  .mm-stat__label { font-size: 20px; overflow-wrap: anywhere; hyphens: auto; }
+  .mm-stat__detail { font-size: 13px; line-height: 1.35; }
+}
+
+/* Social links */
+.mm-social {
+  width: 44px; height: 44px; display: inline-grid; place-items: center; background: var(--paper-0); color: var(--ink-1);
+  border: 1px solid var(--border-default); text-decoration: none;
+  transition: transform var(--dur-spatial-fast) var(--ease-spring), box-shadow var(--dur-effect) var(--ease-emphasized);
+}
+.mm-social:hover { background: var(--paper-1); color: var(--ink-1); transform: translateY(-1px); box-shadow: var(--shadow-fold); }
+
+/* Image placeholder (replaces the prototype's image-slot) */
+.mm-slot { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center;
+  font: 600 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-1); }
+.mm-slot span { opacity: .6; }
+.mm-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ScrollTitle */
+.mm-scroll-title { font-weight: 600; }
+
+/* CFP formats and key dates: separators between rows only */
+.mm-cfp-row:not(:last-child) { border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
+
+/* Prose for text pages (legal notice, privacy, code of conduct) */
+.mm-prose { max-width: 720px; font: 400 17px/1.6 var(--font-body); color: var(--ink-1); }
+.mm-prose h2 { margin: 40px 0 12px; font: 600 26px/1.15 var(--font-display); letter-spacing: -0.01em; color: var(--ink-1); }
+.mm-prose h3 { margin: 28px 0 8px; font: 600 20px/1.2 var(--font-display); color: var(--ink-1); }
+.mm-prose p, .mm-prose ul, .mm-prose ol { margin: 0 0 16px; }
+.mm-prose ul { list-style: disc; padding-left: 22px; }
+.mm-prose ol { list-style: decimal; padding-left: 22px; }
+.mm-prose li { margin-bottom: 6px; }
+.mm-prose li::marker { color: var(--coral); }
+.mm-prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.mm-prose a:hover { color: var(--ink-1); }
+.mm-prose address { font-style: normal; }
+.mm-prose hr { margin: 32px 0; border: 0; border-top: 1px solid var(--border-default); }
+.mm-prose .mm-callout { background: var(--surface-container-low); padding: 20px 24px; margin: 0 0 24px; }
+
+/* Reveal on scroll (class added by src/scripts/reveal.ts, so content stays visible without JS) */
+.rv { opacity:0; transform:translateY(34px); transition:opacity .55s var(--ease-emphasized), transform .75s var(--ease-spring-soft); }
+.rv.is-in { opacity:1; transform:none; }
+
+/* Unfold: children of [data-unfold] swing open on a top hinge (88deg to flat) one after another, then the page-ear folds in.
+   Classes are set by src/scripts/reveal.ts, so everything stays visible without JS. */
+[data-unfold].uf-wait > * { transform: perspective(1200px) rotateX(calc(-1 * var(--fold-angle))); transform-origin: top center; opacity: 0; }
+[data-unfold].uf-wait .mm-folded { --mm-fold-now: 0px; }
+[data-unfold].uf-go > *, [data-unfold].uf-go .mm-folded {
+  transform-origin: top center;
+  transition: transform var(--dur-spatial) var(--ease-spring-soft) var(--uf-delay), opacity var(--dur-effect) var(--ease-emphasized) var(--uf-delay),
+    --mm-fold-now 480ms var(--ease-spring) calc(var(--uf-delay) + 240ms);
+}
+[data-unfold] > * { --uf-delay: calc(var(--uf-i, 0) * 80ms); }
+
+/* Hero copy rises in once the logo has landed */
+@keyframes mm-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.mm-rise { animation: mm-rise .8s var(--ease-spring-soft) var(--rise-delay, 0ms) both; }
+
+/* Count-up figures keep a steady width while they tick */
+[data-count] { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-folded, .mm-folded__media-inner { transition:none; }
+  .mm-rise { animation:none; }
+  .mm-stat { transition:none; }
+  .rv { opacity:1; transform:none; transition:none; }
+}
+@media print {
+  .rv { opacity:1; transform:none; transition:none; }
+  [data-header], .mm-skip { display:none; }
+}

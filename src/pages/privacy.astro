@@ -1,0 +1,68 @@
+---
+// Privacy notice of the survey, at /privacy. Keep it in step with what survey.ts actually stores and sends.
+import Layout from '../components/Layout.astro';
+import { survey } from '../survey/questions';
+
+const updated = '17 December 2026';
+---
+<Layout title={`Privacy · ${survey.title}`} description={`How the ${survey.title} survey handles your answers.`} noindex>
+  <article class="pv mm-wrap">
+    <header class="pv-head">
+      <p class="mm-eyebrow">Privacy</p>
+      <h1 class="pv-title">Your answers stay private</h1>
+      <p class="pv-lede">The {survey.title} survey is run by the <a href="https://paug.fr">Paris Android User Group</a>. We never share individual responses: only aggregate results are published.</p>
+    </header>
+
+    <div class="mm-prose">
+      <div class="mm-callout">
+        <p><strong>In short</strong></p>
+        <ul>
+          <li>The survey is anonymous: no account, name or email is required.</li>
+          <li>Individual responses are never shared, sold or published. Only aggregate results are made public.</li>
+          <li>If you leave your email, it is only used to send you the results.</li>
+          <li>No cookies, no analytics and no advertising trackers.</li>
+        </ul>
+      </div>
+
+      <h2>Who collects your answers</h2>
+      <p>The <a href="https://paug.fr">Paris Android User Group</a> (PAUG) collects and analyses the responses. You can reach us at <a href="mailto:contact@stateofmobile.dev">contact@stateofmobile.dev</a>.</p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>Your answers</strong> to the questions you choose to answer. Every question is optional.</li>
+        <li><strong>The date and time</strong> you submitted the survey.</li>
+      </ul>
+      <p>We do not ask for your name. Please keep personal details, such as names, employers or contact information, out of free-text answers.</p>
+
+      <h2>Your email, if you leave it</h2>
+      <p>At the end of the survey you can leave an email address to hear when the results are out. It is optional. We use it only to send you the results: no newsletter, no marketing, and we never share it.</p>
+
+      <h2>What we share</h2>
+      <p>We publish <strong>aggregate results</strong> only, such as counts, percentages and charts across all responses. We never share, sell or publish individual responses, including free-text answers.</p>
+
+      <h2>What stays in your browser</h2>
+      <p>While you fill in the survey, your answers are saved in your browser's local storage so you can stop and come back later. They stay on your device until you submit, and the draft is deleted once you have submitted. If you choose a light or dark theme, that choice is saved the same way. You can remove both at any time by clearing this site's data in your browser.</p>
+      <p>The site sets no cookies and uses no analytics or advertising trackers. Fonts are served from this site, not from a third party.</p>
+
+      <h2>Hosting</h2>
+      <p>The site is hosted on Firebase Hosting, a Google service. Like any web host, it processes technical data such as your IP address to deliver the pages to you.</p>
+
+      <h2>Your rights</h2>
+      <p>Because responses are anonymous, we cannot tell which response is yours, so we cannot find, change or delete an individual response after it is submitted. If you left your email, you can ask us to delete it at any time by writing to <a href="mailto:contact@stateofmobile.dev">contact@stateofmobile.dev</a>.</p>
+
+      <hr />
+      <p class="pv-updated">Last updated {updated}.</p>
+      <p><a href="/">Back to the survey</a></p>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .pv { max-width: 760px; padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 96px); }
+  .pv-head { display: grid; gap: 12px; margin-bottom: 40px; }
+  .pv-title { margin: 0; font: var(--weight-semibold) clamp(36px, 5vw, 56px)/1.05 var(--font-display); letter-spacing: -0.01em; color: var(--ink-1); text-wrap: balance; }
+  .pv-lede { margin: 0; font: var(--type-body-lg); color: var(--ink-2); }
+  .pv-updated { color: var(--ink-3); font: var(--type-body-sm); }
+  .mm-callout ul { margin-bottom: 0; }
+  .mm-callout p { margin-bottom: 8px; }
+</style>

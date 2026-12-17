@@ -1,0 +1,28 @@
+---
+// State of Mobile Development 2027 survey, internal preview: the introduction. Each section has its own page, see [section].astro.
+import SurveyShell from '../components/SurveyShell.astro';
+import Button from '../components/ds/Button.astro';
+import { survey, sectionSlug } from '../survey/questions';
+
+const mainCount = survey.sections.filter((s) => !s.showIf).length;
+---
+<SurveyShell intro>
+  <section class="sv-intro" aria-label="Introduction">
+    <p class="sv-lede">The mobile industry is changing fast. This survey takes a snapshot of how mobile apps are built today, native and cross-platform alike: tooling, architecture, quality, AI and careers. The results will be shared with the whole community.</p>
+    <ul class="sv-intro__list">
+      <li><strong>{mainCount} short sections</strong>, plus one for each framework you use.</li>
+      <li><strong>Every question is optional.</strong> Skip anything you would rather not answer.</li>
+      <li><strong>Anonymous.</strong> No name or email required. Please keep personal details out of free-text answers. At the end, you can leave an email to get the results. Only aggregate results are shared, see the <a href="/privacy">privacy notice</a>.</li>
+      <li><strong>Saved as you go</strong> in this browser, so you can stop and come back later.</li>
+    </ul>
+    <!-- survey.ts turns this into "Continue the survey" when a draft exists. -->
+    <Button size="lg" iconRight="arrow-right" id="sv-start" href={`/${sectionSlug(survey.sections[0])}`}>Start the survey</Button>
+  </section>
+
+  <section class="sv-sponsors" aria-labelledby="sv-sponsors-title">
+    <h2 class="sv-step__title" id="sv-sponsors-title">With the help of</h2>
+    <ul class="sv-sponsors__list">
+      <li><a class="sv-sponsor" href="https://mobilemakers.fr" target="_blank" rel="noopener"><img src="/sponsors/mobilemakers.svg" alt="" width="48" height="48" /><span>Mobile Makers</span></a></li>
+    </ul>
+  </section>
+</SurveyShell>
