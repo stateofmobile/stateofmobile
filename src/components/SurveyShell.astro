@@ -28,7 +28,7 @@ const meta = {
 };
 const ariaCurrent = (slug: string) => (slug === current ? 'page' : undefined);
 ---
-<Layout title={pageTitle ? `${pageTitle} · ${survey.title}` : survey.title} description="Internal preview of the State of Mobile Development 2027 survey." noindex>
+<Layout title={pageTitle ? `${pageTitle} · ${survey.title}` : survey.title} description="How mobile apps are built today, native and cross-platform alike: tooling, architecture, quality, AI and careers. Take the State of Mobile 2027 survey." noindex>
   {!submissionsOpen && (
     <div class="sv-wip" id="sv-wip" role="note">
       <div class="mm-wrap sv-wip__in">
@@ -61,7 +61,7 @@ const ariaCurrent = (slug: string) => (slug === current ? 'page' : undefined);
 
     <div class="sv-main">
       <header class="sv-head">
-        <div class="mm-eyebrow">Internal preview</div>
+        <div class="mm-eyebrow">Developer survey</div>
         <h1 class="mm-h2 sv-title">{survey.title}</h1>
         {!intro && <p class="sv-note">Every question is optional. No name or email required. Answers are saved in this browser until you submit. <a href="/privacy">Privacy</a></p>}
       </header>
