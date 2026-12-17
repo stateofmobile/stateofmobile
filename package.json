@@ -9,7 +9,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "firebase deploy --only hosting"
+    "deploy": "firebase deploy --only hosting",
+    "deploy:backend": "firebase deploy --only functions,firestore",
+    "emulators": "PUBLIC_SUBMISSIONS_OPEN=true astro build && npm --prefix functions run build && firebase emulators:start --only hosting,functions,firestore"
   },
   "dependencies": {
     "astro": "^7.3.3"

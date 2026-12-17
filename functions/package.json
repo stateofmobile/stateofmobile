@@ -1,0 +1,20 @@
+{
+  "name": "stateofmobile-functions",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.cjs",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=cjs --outfile=lib/index.cjs --external:firebase-functions --external:firebase-admin",
+    "test": "node --test src/validate.test.ts"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

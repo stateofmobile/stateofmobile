@@ -10,7 +10,8 @@ interface Props { pageTitle?: string; intro?: boolean }
 const { pageTitle, intro = false } = Astro.props;
 
 // While false, a sticky "under development" banner sits at the top and Submit opens a popup instead of sending.
-const submissionsOpen = false;
+// PUBLIC_SUBMISSIONS_OPEN=true opens them for one build only, to test locally with `npm run emulators`.
+const submissionsOpen = false || import.meta.env.PUBLIC_SUBMISSIONS_OPEN === 'true';
 const current = Astro.params.section;
 const sections = survey.sections.map((s) => ({ ...s, slug: sectionSlug(s) }));
 // Left bar: conditional sections (the framework ones) are listed as sub-sections of the section before them.

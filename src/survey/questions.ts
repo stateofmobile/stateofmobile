@@ -1052,7 +1052,7 @@ export const survey: Survey = {
           id: 'notify_email',
           title: 'Want to know when the results are out?',
           type: 'email',
-          guidance: 'Optional. Leave your email and we will only use it to send you the results.',
+          guidance: 'Optional. Leave your email and we will only use it to send you the results.\nYour email is stored separately so your answers stay anonymous.',
           prompt: 'you@example.com',
         },
       ],

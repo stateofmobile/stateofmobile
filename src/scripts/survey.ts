@@ -163,7 +163,7 @@ function initSection(form: HTMLFormElement) {
     }
     const emailId = meta.sections.flatMap((s) => s.questions).find((q) => q.type === 'email')?.id;
     const notifyEmail = (emailId && values(emailId)[0]) || undefined;
-    const payload = { survey: 'state-of-mobile-2027', submittedAt: new Date().toISOString(), answers: collect(), notifyEmail };
+    const payload = { survey: 'state-of-mobile-2027', answers: collect(), notifyEmail };
     const endpoint = form.dataset.endpoint;
     if (endpoint) {
       submit.disabled = true;

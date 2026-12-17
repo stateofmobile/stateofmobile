@@ -25,11 +25,22 @@ npm run preview   # serve the built site locally
 
 ## Configuration
 
-Answers are POSTed as JSON to `PUBLIC_SURVEY_ENDPOINT`. Without it, the survey runs in preview mode and shows the payload on the last page instead of sending it.
+Answers are POSTed as JSON to `PUBLIC_SURVEY_ENDPOINT`, by default `/api/submit` in production builds. In `npm run dev`, the survey runs in preview mode and shows the payload on the last page instead of sending it. Submissions are only sent once `submissionsOpen` is `true` in `src/components/SurveyShell.astro`.
+
+## Backend
+
+`/api/submit` is rewritten to the `submit` Cloud Function (`functions/`, region `europe-west1`). It checks each submission against `src/survey/questions.ts` and writes to Firestore:
+
+- `responses`: one document per response, with the answers only, no date.
+- `notify_emails`: the optional emails, in a few shard documents with no link to any response, so the answers stay anonymous. See the comment at the top of `functions/src/index.ts`.
+
+Firestore rules (`firestore.rules`) deny all access from browsers. Test the validation with `npm --prefix functions test`.
+
+To try the whole thing locally, run `npm --prefix functions install` once, then `npm run emulators`. It builds the site with submissions open and starts the Firebase emulators: fill in the survey at http://127.0.0.1:5002 and see what was stored in the Emulator UI at http://127.0.0.1:4000/firestore. Nothing reaches the real project. Rebuild (stop and rerun) after changing the site or the function.
 
 ## Deployment
 
-Pushes to `main` deploy to Firebase Hosting through GitHub Actions; pull requests get a preview channel. To deploy by hand: `npm run deploy`.
+Pushes to `main` deploy to Firebase Hosting through GitHub Actions; pull requests get a preview channel. To deploy by hand: `npm run deploy`. The function and Firestore rules are deployed by hand with `npm run deploy:backend`.
 
 ## With the help of
 

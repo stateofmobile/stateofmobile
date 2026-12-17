@@ -1,6 +1,7 @@
 ---
 // One page per survey section, at /<slug> (see sectionSlug). Questions live in src/survey/questions.ts.
-// Answers are POSTed as JSON to PUBLIC_SURVEY_ENDPOINT; without it the last page runs in preview mode and shows the payload.
+// Answers are POSTed as JSON to PUBLIC_SURVEY_ENDPOINT, by default /api/submit in production builds (the `submit` Cloud Function,
+// see firebase.json). In `npm run dev`, with no endpoint, the last page runs in preview mode and shows the payload.
 import type { GetStaticPaths } from 'astro';
 import SurveyShell from '../components/SurveyShell.astro';
 import { survey, sectionSlug, type Section } from '../survey/questions';
@@ -10,7 +11,7 @@ export const getStaticPaths = (() =>
 
 interface Props { section: Section; index: number }
 const { section: s, index } = Astro.props;
-const endpoint = import.meta.env.PUBLIC_SURVEY_ENDPOINT ?? '';
+const endpoint = import.meta.env.PUBLIC_SURVEY_ENDPOINT ?? (import.meta.env.PROD ? '/api/submit' : '');
 const showIf = (c?: { id: string; anyOf: string[] }) => (c ? JSON.stringify(c) : undefined);
 // The progress bar counts main sections only: a framework section keeps the position of the section before it.
 const mainCount = survey.sections.filter((x) => !x.showIf).length;

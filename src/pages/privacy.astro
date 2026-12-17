@@ -1,5 +1,5 @@
 ---
-// Privacy notice of the survey, at /privacy. Keep it in step with what survey.ts actually stores and sends.
+// Privacy notice of the survey, at /privacy. Keep it in step with what survey.ts sends and functions/src/index.ts stores.
 import Layout from '../components/Layout.astro';
 import { survey } from '../survey/questions';
 
@@ -17,9 +17,9 @@ const updated = '17 December 2026';
       <div class="mm-callout">
         <p><strong>In short</strong></p>
         <ul>
-          <li>The survey is anonymous: no account, name or email is required.</li>
+          <li>The survey is completely anonymous: no account, name or email is required, and nothing in your answers identifies you.</li>
           <li>Individual responses are never shared, sold or published. Only aggregate results are made public.</li>
-          <li>If you leave your email, it is only used to send you the results.</li>
+          <li>If you leave your email, it is stored separately from your answers, with no way to link the two, and only used to send you the results.</li>
           <li>No cookies, no analytics and no advertising trackers.</li>
         </ul>
       </div>
@@ -30,12 +30,13 @@ const updated = '17 December 2026';
       <h2>What we collect</h2>
       <ul>
         <li><strong>Your answers</strong> to the questions you choose to answer. Every question is optional.</li>
-        <li><strong>The date and time</strong> you submitted the survey.</li>
+        <li><strong>The day</strong> you submitted the survey. We do not store the time.</li>
       </ul>
-      <p>We do not ask for your name. Please keep personal details, such as names, employers or contact information, out of free-text answers.</p>
+      <p>That is all your response contains: no name, no email, no IP address, no device or browser details, and no identifier that could tie it to you or to another response. Please keep personal details, such as names, employers or contact information, out of free-text answers, so it stays that way.</p>
 
       <h2>Your email, if you leave it</h2>
       <p>At the end of the survey you can leave an email address to hear when the results are out. It is optional. We use it only to send you the results: no newsletter, no marketing, and we never share it.</p>
+      <p>Your email is <strong>stored separately from your answers</strong>, in a mailing list that has no link to any response: no shared identifier, no submission time and no order of arrival. Neither we nor anyone with access to the data can tell which answers belong to which email, so leaving your email does not make your answers any less anonymous.</p>
 
       <h2>What we share</h2>
       <p>We publish <strong>aggregate results</strong> only, such as counts, percentages and charts across all responses. We never share, sell or publish individual responses, including free-text answers.</p>
@@ -45,10 +46,10 @@ const updated = '17 December 2026';
       <p>The site sets no cookies and uses no analytics or advertising trackers. Fonts are served from this site, not from a third party.</p>
 
       <h2>Hosting</h2>
-      <p>The site is hosted on Firebase Hosting, a Google service. Like any web host, it processes technical data such as your IP address to deliver the pages to you.</p>
+      <p>The site is hosted on Firebase Hosting, and responses are received and stored by Cloud Functions and Cloud Firestore, all Google Cloud services, in the European Union. Like any web host, they process technical data such as your IP address to deliver the pages and receive your response. We do not store that data with your answers or your email, and never use it to identify you.</p>
 
       <h2>Your rights</h2>
-      <p>Because responses are anonymous, we cannot tell which response is yours, so we cannot find, change or delete an individual response after it is submitted. If you left your email, you can ask us to delete it at any time by writing to <a href="mailto:contact@stateofmobile.dev">contact@stateofmobile.dev</a>.</p>
+      <p>Because responses are anonymous, we cannot tell which response is yours, so we cannot find, change or delete an individual response after it is submitted. If you left your email, you can ask us to delete it at any time by writing to <a href="mailto:contact@stateofmobile.dev">contact@stateofmobile.dev</a>. We delete the mailing list once the results have been sent.</p>
 
       <hr />
       <p class="pv-updated">Last updated {updated}.</p>
