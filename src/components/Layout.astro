@@ -1,5 +1,5 @@
 ---
-// Document shell of the survey: head, site header (logo and survey name), main and footer (organiser and privacy policy link).
+// Document shell of the survey: head, site header (logo and survey name, GitHub link, theme menu), main and footer (organiser and privacy policy link).
 // The header scrolls away, so the sticky banner and progress bar still end up at the top of the screen.
 // Theme: the header's dropdown offers light, system default and dark. The choice is kept in localStorage (nothing stored
 // means system default) and applied as data-theme on <html> before the first paint, so the page never flashes.
@@ -121,6 +121,8 @@ const ogImage = new URL('/og.png', Astro.site).href;
             <img src="/favicon.svg" width="32" height="32" alt="" />
             <span>{survey.title}</span>
           </a>
+          <div class="mm-header__actions">
+          <a class="mm-header__icon" href="https://github.com/stateofmobile/stateofmobile" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub"><Icon name="github" size={18} /></a>
           <div class="mm-theme">
             <button class="mm-theme__btn" id="mm-theme-btn" type="button" aria-label="Theme" aria-expanded="false" aria-controls="mm-theme-menu">
               {themes.map(([value, icon]) => <span class="mm-theme__current" data-for={value}><Icon name={icon} size={18} /></span>)}
@@ -131,6 +133,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
                 <li><button type="button" data-theme-option={value} aria-pressed="false"><Icon name={icon} size={18} /><span>{label}</span><Icon name="check" size={16} class="mm-theme__check" /></button></li>
               ))}
             </ul>
+          </div>
           </div>
         </div>
       </header>

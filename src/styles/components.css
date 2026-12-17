@@ -24,6 +24,14 @@
 /* Theme dropdown, at the right end of the header. The button shows the icon of the current choice; the menu lists
    light, system default and dark, with a check on the current one. It needs the theme script, so it stays hidden without it. */
 .mm-header__in { justify-content: space-between; gap: 16px; }
+.mm-header__actions { display: flex; align-items: center; gap: 8px; flex: none; }
+/* Icon link (GitHub) beside the theme menu, same box as its button. */
+.mm-header__icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  color: #fff; border: 1px solid rgba(255,255,255,.35); transition: background var(--dur-effect) var(--ease-emphasized);
+}
+.mm-header__icon:hover { color: #fff; background: rgba(255,255,255,.12); }
+.mm-header__icon:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .mm-theme { position: relative; flex: none; }
 .mm-theme__btn {
   display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; cursor: pointer;

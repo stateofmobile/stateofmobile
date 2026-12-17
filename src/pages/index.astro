@@ -8,12 +8,14 @@ const mainCount = survey.sections.filter((s) => !s.showIf).length;
 ---
 <SurveyShell intro>
   <section class="sv-intro" aria-label="Introduction">
-    <p class="sv-lede">The mobile industry is changing fast. This survey takes a snapshot of how mobile apps are built today, native and cross-platform alike: tooling, architecture, quality, AI and careers. The results will be shared with the whole community.</p>
+    <p class="sv-lede">Hey there, fellow mobile developer! 👋</p>
+    <p class="sv-lede">Swift or Kotlin, Flutter or React Native, Compose or SwiftUI, a bit of everything held together with Gradle and good intentions: however you ship your apps, we want to hear from you. Mobile is changing fast, and nobody knows that better than the people building it every day.</p>
+    <p class="sv-lede">Tell us about your tools, your architecture, how you keep quality up, what AI really does for you, and where your career is heading. In return, we'll share everything we learn with the whole community, so we can all see where mobile is going together.</p>
     <ul class="sv-intro__list">
-      <li><strong>{mainCount} short sections</strong>, plus one for each framework you use.</li>
-      <li><strong>Every question is optional.</strong> Skip anything you would rather not answer.</li>
+      <li><strong>{mainCount} short sections</strong>, plus a bonus one for each framework you use. Grab a coffee, it goes quickly.</li>
+      <li><strong>Every question is optional.</strong> Skip anything you'd rather not answer, no hard feelings.</li>
       <li><strong>Anonymous.</strong> No name or email required. Please keep personal details out of free-text answers. At the end, you can leave an email to get the results. Only aggregate results are shared, see the <a href="/privacy">privacy notice</a>.</li>
-      <li><strong>Saved as you go</strong> in this browser, so you can stop and come back later.</li>
+      <li><strong>Saved as you go</strong> in this browser. Got paged mid-survey? Come back whenever, your answers will be waiting.</li>
     </ul>
     <!-- survey.ts turns this into "Continue the survey" when a draft exists. -->
     <Button size="lg" iconRight="arrow-right" id="sv-start" href={`/${sectionSlug(survey.sections[0])}`}>Start the survey</Button>
